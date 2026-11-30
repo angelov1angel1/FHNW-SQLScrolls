@@ -1,0 +1,67 @@
+METADATA {
+    id: task-600
+    name: Ghosts of the 18th Century
+    color: purple
+    info: list fields on range condition, sorted
+    keywords: SELECT, WHERE, BETWEEN, ORDER_BY
+    level: 1
+}
+
+DESCRIPTION {
+    The ghost council only wants to hear from ghosts of the 18th century.
+    \n
+    Assignment: List the name and birth year of all ghosts born between 1700 and 1799 (inclusive). Sort the result by birth year, oldest first.
+}
+
+PARSONS {
+    SELECT name, year
+    FROM Ghosts
+    WHERE year BETWEEN 1700 AND 1799
+    ORDER BY year
+    SELECT * #distractor
+    WHERE year > 1700 #distractor
+    ORDER BY year DESC #distractor
+    FROM Ghost #distractor
+}
+
+ANSWER {
+    SELECT name, year FROM Ghosts WHERE year BETWEEN 1700 AND 1799 ORDER BY year;
+}
+
+STRICT
+
+TEST {
+    TABLE {
+        Ghosts
+        id|name|year
+        1|Arthur|1650
+        2|Desiree|1801
+        3|Siegfried|1777
+        4|Sieglinde|1700
+        5|Kaaleppi|1799
+        6|Hermine|1833
+    }
+
+    RESULT {
+        Sieglinde|1700
+        Siegfried|1777
+        Kaaleppi|1799
+    }
+}
+
+TEST {
+    TABLE {
+        Ghosts
+        id|name|year
+        1|Edmond|1744
+        2|Mercedes|1885
+        3|Fernand|1699
+        4|Valentine|1712
+        5|Haydee|1800
+    }
+
+    RESULT {
+        Valentine|1712
+        Edmond|1744
+    }
+}
